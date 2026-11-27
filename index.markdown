@@ -79,6 +79,27 @@ lang: da
   </div>
 </section>
 
+<!-- Seneste Blog Indlæg -->
+<section class="section blog-preview">
+  <div class="container">
+    <h2>Seneste fra Bloggen</h2>
+    <div class="blog-grid">
+      {% for post in site.posts limit: 3 %}
+        <article class="blog-card">
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+          {% if post.excerpt %}
+            <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <div class="section-cta">
+      <a href="{{ '/blog/' | relative_url }}" class="btn btn-secondary">Læs Alle Indlæg &rarr;</a>
+    </div>
+  </div>
+</section>
+
 <!-- Hvad Vi Gør -->
 <section class="section mission">
   <div class="container">
@@ -99,27 +120,6 @@ lang: da
         <h3>På tværs af alder</h3>
         <p>Vores klub er for alle aldre og alle niveauer. Børn er velkomne til vores arrangementer, men vores møder er uden en underviser, så børn skal enten have en voksen med, eller være gamle nok til selv at deltage aktivt.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- Seneste Blog Indlæg -->
-<section class="section blog-preview">
-  <div class="container">
-    <h2>Seneste fra Bloggen</h2>
-    <div class="blog-grid">
-      {% for post in site.posts limit: 3 %}
-        <article class="blog-card">
-          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
-          {% if post.excerpt %}
-            <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
-          {% endif %}
-        </article>
-      {% endfor %}
-    </div>
-    <div class="section-cta">
-      <a href="{{ '/blog/' | relative_url }}" class="btn btn-secondary">Læs Alle Indlæg &rarr;</a>
     </div>
   </div>
 </section>
